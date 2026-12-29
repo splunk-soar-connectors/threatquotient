@@ -562,11 +562,7 @@ class Utils:
 
         # Check if Domain
         pattern = re.compile(IndicatorParser.regex_map["domain"], flags=re.IGNORECASE)
-        for match in re.finditer(pattern, value):
-            if match and match.group(0):
-                return True
-
-        return False
+        return any(match and match.group(0) for match in re.finditer(pattern, value))
 
     @staticmethod
     def is_json(raw):
