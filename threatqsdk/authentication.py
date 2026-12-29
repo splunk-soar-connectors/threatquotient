@@ -33,11 +33,11 @@ class TokenHolder:
         depends on the value of `private`. When using OAuth, we
         expect a ``dict`` with the format::
             {
-                'clientid': 'Client ID from ThreatQ OAuth panel',
-                'auth': {
-                    'email': 'you@yourcomapny.com',
-                    'password': 'your super secret password' # pragma: allowlist secret
-                }
+                "clientid": "Client ID from ThreatQ OAuth panel",
+                "auth": {
+                    "email": "you@yourcomapny.com",
+                    "password": "your super secret password",  # pragma: allowlist secret
+                },
             }
 
         If `private` is True, we expect a (client_id, client_secret) tuple.
@@ -113,13 +113,19 @@ class TokenHolder:
         if not self.private:
             r = self.session.post(
                 self.threatq_host + "/api/token",
-                headers={"Authorization": f"Bearer {self.accesstoken}", "content-type": "application/json"},
+                headers={
+                    "Authorization": f"Bearer {self.accesstoken}",
+                    "content-type": "application/json",
+                },
                 params=params,
             )
         else:
             r = self.session.post(
                 self.threatq_host + "/api/token",
-                headers={"Authorization": f"Bearer {self.accesstoken}", "content-type": "application/json"},
+                headers={
+                    "Authorization": f"Bearer {self.accesstoken}",
+                    "content-type": "application/json",
+                },
                 auth=self.auth,
                 params=params,
             )

@@ -218,7 +218,9 @@ class ThreatQObject:
             self.relationships[api_name] = []
 
         # Don't relate if duplicate
-        if any(item.oid == obj.oid for item in self.relationships[api_name] if item.oid is not None):
+        if any(
+            item.oid == obj.oid for item in self.relationships[api_name] if item.oid is not None
+        ):
             return
 
         self.relationships[api_name].append(obj)
@@ -232,7 +234,9 @@ class ThreatQObject:
             self.relationships[obj.api_name] = []
 
         # Don't relate if duplicate
-        if any(item.oid == obj.oid for item in self.relationships[obj.api_name] if item.oid is not None):
+        if any(
+            item.oid == obj.oid for item in self.relationships[obj.api_name] if item.oid is not None
+        ):
             return
 
         self.relationships[obj.api_name].append(obj)
@@ -306,7 +310,9 @@ class ThreatQObject:
 
         # Load attributes
         for item in api_response.get("attributes", []) or []:
-            if not item["name"] or not item["value"]:  # You wouldn't think this would get hit, but it can
+            if (
+                not item["name"] or not item["value"]
+            ):  # You wouldn't think this would get hit, but it can
                 continue
 
             attr_src = item.get("sources", [])
@@ -319,7 +325,9 @@ class ThreatQObject:
                     else:
                         attr_src.append({"name": src})
 
-            self.add_attribute(item["name"], item["value"], sources=attr_sources, tlp=item.get("tlp"))
+            self.add_attribute(
+                item["name"], item["value"], sources=attr_sources, tlp=item.get("tlp")
+            )
 
         # Load comments
         self.comments = api_response.get("comments", []) or []
@@ -403,7 +411,11 @@ class ThreatQObject:
             output["comments"] = self.comments
         if self.attributes and "attributes" not in ignore:
             self.attributes = ThreatQAttribute.merge_attributes(self.attributes)
-            output["attributes"] = [attr.to_dict() for attr in self.attributes if attr and isinstance(attr, ThreatQAttribute)]
+            output["attributes"] = [
+                attr.to_dict()
+                for attr in self.attributes
+                if attr and isinstance(attr, ThreatQAttribute)
+            ]
         if self.tlp and self.tlp in tlp_map and "tlp" not in ignore:
             output["tlp_id"] = tlp_map.get(self.tlp)
         if self.status and "status" not in ignore:
@@ -415,11 +427,20 @@ class ThreatQObject:
         if self.type_id and "type" not in ignore and "type_id" not in ignore:
             output["type_id"] = self.type_id
         if self.sources and "sources" not in ignore:
-            self.sources = ThreatQSource.merge_sources(self.sources)  # Merge the sources by hierarchy
-            output["sources"] = [src.to_dict() for src in self.sources if src and isinstance(src, ThreatQSource)]
+            self.sources = ThreatQSource.merge_sources(
+                self.sources
+            )  # Merge the sources by hierarchy
+            output["sources"] = [
+                src.to_dict() for src in self.sources if src and isinstance(src, ThreatQSource)
+            ]
         if self.happened_at and "happened_at" not in ignore:
             output["happened_at"] = self.happened_at
-        if self.api_name == "indicators" and self.score is not None and "score" not in ignore and not for_api:
+        if (
+            self.api_name == "indicators"
+            and self.score is not None
+            and "score" not in ignore
+            and not for_api
+        ):
             output["score"] = self.score
         if self.tags:
             output["tags"] = self.tags
@@ -766,7 +787,9 @@ class ThreatQAttribute:
             output["value"] = "Yes" if output["value"] else "No"
 
         if self.sources:
-            self.sources = ThreatQSource.merge_sources(self.sources)  # Merge the sources by hierarchy
+            self.sources = ThreatQSource.merge_sources(
+                self.sources
+            )  # Merge the sources by hierarchy
             output["sources"] = [src.to_dict() for src in self.sources if src]
         if self.tlp:
             output["tlp_id"] = self.tlp

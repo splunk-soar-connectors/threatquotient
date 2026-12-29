@@ -194,7 +194,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message)
+            )
             return action_result
 
         results = []
@@ -205,12 +207,17 @@ class ThreatQConnector(BaseConnector):
             # Get results from ThreatQ
             self.save_progress(f"Querying for [{item}] - {index + 1}/{len(items)}")
             try:
-                details = self.query_object_details("indicators", item, exact=exact, relationships=relationships)
+                details = self.query_object_details(
+                    "indicators", item, exact=exact, relationships=relationships
+                )
             except Exception as e:
                 error_message = self._get_error_message_from_exception(e)
                 msg = f"{error_message} -- {traceback.format_exc()}"
                 self.debug_print(msg)
-                action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_QUERY_OBJECT_DETAILS.format(error=error_message))
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    THREATQ_ERROR_QUERY_OBJECT_DETAILS.format(error=error_message),
+                )
                 results.append(action_result)
                 continue
 
@@ -232,7 +239,9 @@ class ThreatQConnector(BaseConnector):
                 error_message = self._get_error_message_from_exception(e)
                 msg = f"{error_message} -- {traceback.format_exc()}"
                 self.debug_print(msg)
-                action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message))
+                action_result.set_status(
+                    phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message)
+                )
 
             # Add results
             results.append(action_result)
@@ -266,10 +275,14 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message)
+            )
             return action_result
 
-        self.save_progress(f"Parsed [{len(found)}] indicators; Unable to parse [{len(unknown)}] strings")
+        self.save_progress(
+            f"Parsed [{len(found)}] indicators; Unable to parse [{len(unknown)}] strings"
+        )
 
         # Build new source with TLP
         source_obj = ThreatQSource("Phantom", tlp=tlp)
@@ -288,7 +301,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message)
+            )
             return action_result
 
         uploaded = [ind for ind in indicators if ind.oid]
@@ -309,7 +324,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message)
+            )
 
         return action_result
 
@@ -346,10 +363,14 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message)
+            )
             return action_result
 
-        self.save_progress(f"Parsed [{len(found)}] indicators; Unable to parse [{len(unknown)}] strings")
+        self.save_progress(
+            f"Parsed [{len(found)}] indicators; Unable to parse [{len(unknown)}] strings"
+        )
 
         # Format task name
         if prefix:
@@ -367,7 +388,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_GET_USERS.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_GET_USERS.format(error=error_message)
+            )
             return action_result
 
         assignee = Utils.match_assignee(assigned_to, users)
@@ -376,7 +399,12 @@ class ThreatQConnector(BaseConnector):
         source_obj = ThreatQSource("Phantom", tlp=tlp)
 
         # Create task payload
-        data = {"name": name, "priority": priority, "status_id": THREATQ_TASK_STATUS_MAP.get(status, 1), "sources": [source_obj.to_dict()]}
+        data = {
+            "name": name,
+            "priority": priority,
+            "status_id": THREATQ_TASK_STATUS_MAP.get(status, 1),
+            "sources": [source_obj.to_dict()],
+        }
 
         # Append description (if available)
         if description:
@@ -394,7 +422,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, f"{THREATQ_ERROR_UPLOAD_TASK}. {error_message}")
+            action_result.set_status(
+                phantom.APP_ERROR, f"{THREATQ_ERROR_UPLOAD_TASK}. {error_message}"
+            )
             return action_result
 
         if not res.get("id"):
@@ -419,7 +449,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message)
+            )
             return action_result
 
         uploaded_inds = [ind for ind in indicators if ind.oid]
@@ -453,7 +485,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_FIND_EVENT.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_FIND_EVENT.format(error=error_message)
+            )
             return action_result
 
         if event.oid:
@@ -465,7 +499,10 @@ class ThreatQConnector(BaseConnector):
                 error_message = self._get_error_message_from_exception(e)
                 msg = f"{error_message} -- {traceback.format_exc()}"
                 self.debug_print(msg)
-                action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_RELATE_CONTAINER_EVENT_TO_TASK.format(error=error_message))
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    THREATQ_ERROR_RELATE_CONTAINER_EVENT_TO_TASK.format(error=error_message),
+                )
                 return action_result
 
             # Add the data to the results
@@ -473,7 +510,13 @@ class ThreatQConnector(BaseConnector):
 
         # Add data and summary to output result
         action_result.update_summary({"total": 1, "results": [Utils.generate_summary(res)]})
-        res.update({"host": self.tq.threatq_host, "indicators": [ind._to_dict() for ind in uploaded_inds], "api_name": "tasks"})
+        res.update(
+            {
+                "host": self.tq.threatq_host,
+                "indicators": [ind._to_dict() for ind in uploaded_inds],
+                "api_name": "tasks",
+            }
+        )
         action_result.add_data(res)
 
         # Set status and return results
@@ -532,10 +575,14 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message)
+            )
             return action_result
 
-        self.save_progress(f"Parsed [{len(found)}] indicators; Unable to parse [{len(unknown)}] strings")
+        self.save_progress(
+            f"Parsed [{len(found)}] indicators; Unable to parse [{len(unknown)}] strings"
+        )
 
         # Build out the event
         self.save_progress("Building event to upload to ThreatQ")
@@ -548,7 +595,9 @@ class ThreatQConnector(BaseConnector):
         event.happened_at = start_time
 
         # Add in attributes
-        event.add_attribute(ThreatQAttribute("Severity", container_info.get("severity"), sources=source_obj))
+        event.add_attribute(
+            ThreatQAttribute("Severity", container_info.get("severity"), sources=source_obj)
+        )
         if due_time:
             event.add_attribute(ThreatQAttribute("Due Date", due_time, sources=source_obj))
 
@@ -560,7 +609,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, f"{THREATQ_ERROR_UPLOAD_EVENT}. {error_message}")
+            action_result.set_status(
+                phantom.APP_ERROR, f"{THREATQ_ERROR_UPLOAD_EVENT}. {error_message}"
+            )
             return action_result
 
         if not event.oid:
@@ -586,7 +637,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message)
+            )
             return action_result
 
         # Add data and summary to output result
@@ -630,7 +683,8 @@ class ThreatQConnector(BaseConnector):
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
             action_result.set_status(
-                phantom.APP_ERROR, f"Unable to find specified Vault file. Please check Vault ID and try again. {error_message}"
+                phantom.APP_ERROR,
+                f"Unable to find specified Vault file. Please check Vault ID and try again. {error_message}",
             )
             return action_result
 
@@ -669,7 +723,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_UPLOAD_SPEARPHISH.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_UPLOAD_SPEARPHISH.format(error=error_message)
+            )
             return action_result
 
         # Link the event to the investigation
@@ -685,7 +741,10 @@ class ThreatQConnector(BaseConnector):
                 error_message = self._get_error_message_from_exception(e)
                 msg = f"{error_message} -- {traceback.format_exc()}"
                 self.debug_print(msg)
-                action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_RELATE_CONTAINER_EVENT_TO_SPEARPHISH.format(error=error_message))
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    THREATQ_ERROR_RELATE_CONTAINER_EVENT_TO_SPEARPHISH.format(error=error_message),
+                )
                 return action_result
 
         # Add in some extra info to the output data
@@ -700,11 +759,15 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message)
+            )
             return action_result
 
         # Set status and return action results
-        action_result.set_status(phantom.APP_SUCCESS, "Successfully uploaded spearphish event to ThreatQ")
+        action_result.set_status(
+            phantom.APP_SUCCESS, "Successfully uploaded spearphish event to ThreatQ"
+        )
         return action_result
 
     def upload_file(self, params):
@@ -739,7 +802,8 @@ class ThreatQConnector(BaseConnector):
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
             action_result.set_status(
-                phantom.APP_ERROR, f"Unable to find specified Vault file. Please check Vault ID and try again. {error_message}"
+                phantom.APP_ERROR,
+                f"Unable to find specified Vault file. Please check Vault ID and try again. {error_message}",
             )
             return action_result
 
@@ -764,7 +828,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_FIND_FILE.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_FIND_FILE.format(error=error_message)
+            )
             return action_result
 
         if tq_file.fid:
@@ -777,7 +843,9 @@ class ThreatQConnector(BaseConnector):
                 error_message = self._get_error_message_from_exception(e)
                 msg = f"{error_message} -- {traceback.format_exc()}"
                 self.debug_print(msg)
-                action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_UPLOAD_FILE.format(error=error_message))
+                action_result.set_status(
+                    phantom.APP_ERROR, THREATQ_ERROR_UPLOAD_FILE.format(error=error_message)
+                )
                 return action_result
 
             if parse:
@@ -788,7 +856,9 @@ class ThreatQConnector(BaseConnector):
                     error_message = self._get_error_message_from_exception(e)
                     msg = f"{error_message} -- {traceback.format_exc()}"
                     self.debug_print(msg)
-                    action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_PARSE_FILE.format(error=error_message))
+                    action_result.set_status(
+                        phantom.APP_ERROR, THREATQ_ERROR_PARSE_FILE.format(error=error_message)
+                    )
                     return action_result
 
         # Link the event to the investigation
@@ -801,7 +871,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_FIND_EVENT.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_FIND_EVENT.format(error=error_message)
+            )
             return action_result
 
         if event.oid:
@@ -813,12 +885,22 @@ class ThreatQConnector(BaseConnector):
                 error_message = self._get_error_message_from_exception(e)
                 msg = f"{error_message} -- {traceback.format_exc()}"
                 self.debug_print(msg)
-                action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_RELATE_CONTAINER_EVENT_TO_FILE.format(error=error_message))
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    THREATQ_ERROR_RELATE_CONTAINER_EVENT_TO_FILE.format(error=error_message),
+                )
                 return action_result
 
         # Add in some extra info to the output data
         data = {}
-        data.update({"id": tq_file.fid, "api_name": "files", "name": tq_file.name, "host": self.tq.threatq_host})
+        data.update(
+            {
+                "id": tq_file.fid,
+                "api_name": "files",
+                "name": tq_file.name,
+                "host": self.tq.threatq_host,
+            }
+        )
 
         # Add data and set summary
         action_result.add_data(data)
@@ -859,14 +941,20 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message)
+            )
             return action_result
 
-        self.save_progress(f"Parsed [{len(found)}] indicators; Unable to parse [{len(unknown)}] strings")
+        self.save_progress(
+            f"Parsed [{len(found)}] indicators; Unable to parse [{len(unknown)}] strings"
+        )
 
         # If no indicators, don't create an investigation
         if not found:
-            action_result.set_status(phantom.APP_ERROR, "No indicators to add to investigation! Ignoring...")
+            action_result.set_status(
+                phantom.APP_ERROR, "No indicators to add to investigation! Ignoring..."
+            )
             return action_result
 
         # Get Source with TLP from container
@@ -890,7 +978,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message)
+            )
             return action_result
 
         uploaded_inds = [ind for ind in indicators if ind.oid]
@@ -912,7 +1002,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, f"{THREATQ_ERROR_CREATE_INVESTIGATION}. {error_message}")
+            action_result.set_status(
+                phantom.APP_ERROR, f"{THREATQ_ERROR_CREATE_INVESTIGATION}. {error_message}"
+            )
             return action_result
 
         # Make sure that it's uploaded
@@ -935,7 +1027,9 @@ class ThreatQConnector(BaseConnector):
 
         # If all the indices failed while linking indicator to investigation, the action will fail and return
         if failed_count == len(uploaded_inds):
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_RELATE_INDICATORS_TO_INVESTIGATION)
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_RELATE_INDICATORS_TO_INVESTIGATION
+            )
             return action_result
 
         # Link the event to the investigation
@@ -948,7 +1042,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_FIND_EVENT.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_FIND_EVENT.format(error=error_message)
+            )
             return action_result
 
         if event.oid:
@@ -960,7 +1056,12 @@ class ThreatQConnector(BaseConnector):
                 error_message = self._get_error_message_from_exception(e)
                 msg = f"{error_message} -- {traceback.format_exc()}"
                 self.debug_print(msg)
-                action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_RELATE_CONTAINER_EVENT_TO_INVESTIGATION.format(error=error_message))
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    THREATQ_ERROR_RELATE_CONTAINER_EVENT_TO_INVESTIGATION.format(
+                        error=error_message
+                    ),
+                )
                 return action_result
 
         # Add data and summary to output result
@@ -999,7 +1100,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_PARSE_ADVERSARY_LIST.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_PARSE_ADVERSARY_LIST.format(error=error_message)
+            )
             return action_result
 
         self.save_progress(f"Creating [{len(items)}] adversaries in ThreatQ")
@@ -1020,7 +1123,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message)
+            )
             return action_result
 
         uploaded = [ind for ind in objects if ind.oid]
@@ -1043,7 +1148,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message)
+            )
 
         return action_result
 
@@ -1089,7 +1196,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_PARSE_OBJECT_LIST.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_PARSE_OBJECT_LIST.format(error=error_message)
+            )
             return action_result
 
         self.save_progress(f"Creating [{len(to_handle)}] objects in ThreatQ")
@@ -1128,14 +1237,19 @@ class ThreatQConnector(BaseConnector):
                 continue
 
             uploaded.extend([u_obj for u_obj in objs if u_obj.oid])
-            self.save_progress(f"Successfully uploaded [{len(uploaded)}] {objs[0].api_name} objects")
+            self.save_progress(
+                f"Successfully uploaded [{len(uploaded)}] {objs[0].api_name} objects"
+            )
 
         # Create action result summary
         action_result.update_summary({"total": len(uploaded)})
 
         # Save progress
         if len(uploaded) == 0:
-            action_result.set_status(phantom.APP_ERROR, "No {} created in ThreatQ".format(obj_data.get("display_name_plural")))
+            action_result.set_status(
+                phantom.APP_ERROR,
+                "No {} created in ThreatQ".format(obj_data.get("display_name_plural")),
+            )
         else:
             action_result.set_status(phantom.APP_SUCCESS, msg)
 
@@ -1146,7 +1260,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message)
+            )
 
         return action_result
 
@@ -1161,7 +1277,11 @@ class ThreatQConnector(BaseConnector):
         """
 
         def cb(obj, values, source):
-            obj.add_attribute(ThreatQAttribute(values["attribute_name"], values["attribute_value"], sources=source))
+            obj.add_attribute(
+                ThreatQAttribute(
+                    values["attribute_name"], values["attribute_value"], sources=source
+                )
+            )
 
         return self.add_context(params, ObjectContextType.ATTRIBUTE, cb)
 
@@ -1248,7 +1368,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_PARSE_OBJECT_LIST.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_PARSE_OBJECT_LIST.format(error=error_message)
+            )
             return action_result
 
         self.save_progress(f"Adding {context_type} to [{len(to_handle)}] objects in ThreatQ")
@@ -1312,7 +1434,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message)
+            )
 
         return action_result
 
@@ -1339,7 +1463,9 @@ class ThreatQConnector(BaseConnector):
             action_result.set_status(phantom.APP_ERROR, "Invalid object type provided!")
             return action_result
 
-        self.save_progress("Fetching related [{}] in ThreatQ".format(obj_data.get("display_name_plural")))
+        self.save_progress(
+            "Fetching related [{}] in ThreatQ".format(obj_data.get("display_name_plural"))
+        )
 
         # Convert the input values into a list
         try:
@@ -1348,7 +1474,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_PARSE_OBJECT_LIST.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_PARSE_OBJECT_LIST.format(error=error_message)
+            )
             return action_result
 
         results = []
@@ -1362,7 +1490,10 @@ class ThreatQConnector(BaseConnector):
             # Get results from ThreatQ
             self.save_progress(
                 "Querying for {}'s related {} - {}/{}".format(
-                    obj_data.get("display_name"), related_obj_data.get("display_name_plural"), index + 1, len(items)
+                    obj_data.get("display_name"),
+                    related_obj_data.get("display_name_plural"),
+                    index + 1,
+                    len(items),
                 )
             )
 
@@ -1372,7 +1503,10 @@ class ThreatQConnector(BaseConnector):
                 error_message = self._get_error_message_from_exception(e)
                 msg = f"{error_message} -- {traceback.format_exc()}"
                 self.debug_print(msg)
-                action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_QUERY_OBJECT_DETAILS.format(error=error_message))
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    THREATQ_ERROR_QUERY_OBJECT_DETAILS.format(error=error_message),
+                )
                 results.append(action_result)
                 continue
 
@@ -1384,12 +1518,16 @@ class ThreatQConnector(BaseConnector):
             related_objects = []
 
             try:
-                related_res = self.tq.get(f"/api/{base_obj}/{result[0].oid}/{related_obj}", withp="attributes").get("data", [])
+                related_res = self.tq.get(
+                    f"/api/{base_obj}/{result[0].oid}/{related_obj}", withp="attributes"
+                ).get("data", [])
             except Exception as e:
                 error_message = self._get_error_message_from_exception(e)
                 msg = f"{error_message} -- {traceback.format_exc()}"
                 self.debug_print(msg)
-                action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_GET_RELATED_OBJECTS.format(error=error_message))
+                action_result.set_status(
+                    phantom.APP_ERROR, THREATQ_ERROR_GET_RELATED_OBJECTS.format(error=error_message)
+                )
                 results.append(action_result)
                 continue
 
@@ -1415,7 +1553,9 @@ class ThreatQConnector(BaseConnector):
                 error_message = self._get_error_message_from_exception(e)
                 msg = f"{error_message} -- {traceback.format_exc()}"
                 self.debug_print(msg)
-                action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message))
+                action_result.set_status(
+                    phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message)
+                )
 
             # Add results
             results.append(action_result)
@@ -1467,14 +1607,18 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, f"{THREATQ_ERROR_UPLOAD_SIGNATURE}. {error_message}")
+            action_result.set_status(
+                phantom.APP_ERROR, f"{THREATQ_ERROR_UPLOAD_SIGNATURE}. {error_message}"
+            )
             return action_result
 
         if not sig.oid:
             action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_UPLOAD_SIGNATURE)
             return action_result
         else:
-            action_result.set_status(phantom.APP_SUCCESS, "Successfully uploaded signature to ThreatQ")
+            action_result.set_status(
+                phantom.APP_SUCCESS, "Successfully uploaded signature to ThreatQ"
+            )
 
         # Add data and summary to output result
         output = sig._to_dict(for_api=False)
@@ -1514,10 +1658,14 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_PARSE_INDICATOR_LIST.format(error=error_message)
+            )
             return action_result
 
-        self.save_progress(f"Parsed [{len(found)}] indicators; Unable to parse [{len(unknown)}] strings")
+        self.save_progress(
+            f"Parsed [{len(found)}] indicators; Unable to parse [{len(unknown)}] strings"
+        )
 
         # Build out the objects
         indicators = []
@@ -1536,7 +1684,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_BULK_UPLOAD.format(error=error_message)
+            )
             return action_result
 
         uploaded = [ind for ind in indicators if ind.oid]
@@ -1544,7 +1694,9 @@ class ThreatQConnector(BaseConnector):
         # Set the status manually
         payload = {"status": {"name": indicator_status}}
         if uploaded:
-            self.save_progress(f"Setting status of [{len(uploaded)}] indicators to [{indicator_status}]")
+            self.save_progress(
+                f"Setting status of [{len(uploaded)}] indicators to [{indicator_status}]"
+            )
 
         failed_count = 0
         for i in uploaded:
@@ -1579,7 +1731,9 @@ class ThreatQConnector(BaseConnector):
             error_message = self._get_error_message_from_exception(e)
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
-            action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message))
+            action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_SET_DATA_RESPONSE.format(error=error_message)
+            )
 
         return action_result
 
@@ -1656,7 +1810,10 @@ class ThreatQConnector(BaseConnector):
             value = Utils.sanitize_indicator(value)
 
         # Compile "with" parameters
-        params = {identifier: value, "with": Utils.build_with_params(object_type, relationships=relationships)}
+        params = {
+            identifier: value,
+            "with": Utils.build_with_params(object_type, relationships=relationships),
+        }
 
         # Send the request
         res = self.tq.get(f"/api/{object_type}", params=params)
@@ -1667,7 +1824,9 @@ class ThreatQConnector(BaseConnector):
             if relationships:
                 for obj_type in object_types:
                     if "_" in obj_type:
-                        i[obj_type] = self.tq.get("/api/{}/{}/{}".format(object_type, i["id"], obj_type)).get("data", [])
+                        i[obj_type] = self.tq.get(
+                            "/api/{}/{}/{}".format(object_type, i["id"], obj_type)
+                        ).get("data", [])
 
             obj = ThreatQObject(self.tq, object_type)
             obj.fill_from_api_response(i)
@@ -1717,12 +1876,16 @@ class ThreatQConnector(BaseConnector):
             msg = f"{error_message} -- {traceback.format_exc()}"
             self.debug_print(msg)
             action_result = self.add_action_result(ActionResult(dict(params)))
-            return action_result.set_status(phantom.APP_ERROR, THREATQ_ERROR_CONNECTIVITY_TEST.format(error=error_message))
+            return action_result.set_status(
+                phantom.APP_ERROR, THREATQ_ERROR_CONNECTIVITY_TEST.format(error=error_message)
+            )
 
         # Get the action
         action = self.action_map.get(action_id)
         if not action:
-            return self.set_status(phantom.APP_ERROR, f"No action handler associated with action [{action_id}]")
+            return self.set_status(
+                phantom.APP_ERROR, f"No action handler associated with action [{action_id}]"
+            )
 
         try:
             # Dispatch the action

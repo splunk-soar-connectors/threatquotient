@@ -134,7 +134,11 @@ class Threatq:
         if endpoint[0] != "/":
             endpoint = "/" + endpoint
 
-        r = self.session.get(self.threatq_host + endpoint, headers={"Authorization": f"Bearer {self.auth.accesstoken}"}, params=params)
+        r = self.session.get(
+            self.threatq_host + endpoint,
+            headers={"Authorization": f"Bearer {self.auth.accesstoken}"},
+            params=params,
+        )
         r.raise_for_status()
 
         res = r.json()
@@ -168,7 +172,10 @@ class Threatq:
 
         r = self.session.put(
             self.threatq_host + endpoint,
-            headers={"Authorization": f"Bearer {self.auth.accesstoken}", "content-type": "application/json"},
+            headers={
+                "Authorization": f"Bearer {self.auth.accesstoken}",
+                "content-type": "application/json",
+            },
             data=json.dumps(data),
             params=params,
         )
@@ -246,7 +253,10 @@ class Threatq:
         else:
             r = self.session.post(
                 self.threatq_host + endpoint,
-                headers={"Authorization": f"Bearer {self.auth.accesstoken}", "content-type": "application/json"},
+                headers={
+                    "Authorization": f"Bearer {self.auth.accesstoken}",
+                    "content-type": "application/json",
+                },
                 data=json.dumps(data),
                 params=params,
             )
@@ -282,7 +292,9 @@ class Threatq:
         :returns: ID of the created attribute, or None if no attribute was
             created
         """
-        res = self.post("/api/indicators/" + str(iid) + "/attributes", data={"name": key, "value": value})
+        res = self.post(
+            "/api/indicators/" + str(iid) + "/attributes", data={"name": key, "value": value}
+        )
         res = res.get("data")
         if not res or "attribute_id" not in res[0]:
             return None
@@ -473,14 +485,23 @@ class Threatq:
 
         :returns: Result of ``/api/imports/ID/commit``
         """
-        res = self.post("/api/imports", data={"content_type_id": self.getparseridbyname(parser), "text": text})
+        res = self.post(
+            "/api/imports", data={"content_type_id": self.getparseridbyname(parser), "text": text}
+        )
 
         r = res.get("data")
         if not r or "id" not in r:
             raise exceptions.UploadFailedError(res)
 
         iid = r["id"]
-        self.put("/api/imports/%i" % iid, data={"delete_after_import": 0, "import_source": custom_source, "indicator_global_status": 4})  # noqa: UP031
+        self.put(
+            "/api/imports/%i" % iid,  # noqa: UP031
+            data={
+                "delete_after_import": 0,
+                "import_source": custom_source,
+                "indicator_global_status": 4,
+            },
+        )
 
         res = self.get(
             "/api/imports/%i/indicators" % iid,  # noqa: UP031
@@ -506,7 +527,14 @@ class Threatq:
 
         :returns: Result of ``/api/imports/ID/commit``
         """
-        res = self.post("/api/imports", data={"content_type_id": self.getparseridbyname(parser), "text": text, "normalize": normalize})
+        res = self.post(
+            "/api/imports",
+            data={
+                "content_type_id": self.getparseridbyname(parser),
+                "text": text,
+                "normalize": normalize,
+            },
+        )
 
         r = res.get("data")
         if not r or "id" not in r:
@@ -515,11 +543,18 @@ class Threatq:
         iid = r["id"]
         self.put(
             "/api/imports/%i" % iid,  # noqa: UP031
-            data={"delete_after_import": 0, "import_source": custom_source, "indicator_global_status": 4, "normalize": normalize},
+            data={
+                "delete_after_import": 0,
+                "import_source": custom_source,
+                "indicator_global_status": 4,
+                "normalize": normalize,
+            },
         )
         return self.get("/api/imports/%i/commit" % iid)  # noqa: UP031
 
-    def upload_file(self, filename, custom_source, locked=False, stype="Spearphish Attachment", tags=[]):
+    def upload_file(
+        self, filename, custom_source, locked=False, stype="Spearphish Attachment", tags=[]
+    ):
         """ Submit a file to be imported
 
         :param str filename: Name of the file to upload
@@ -547,7 +582,15 @@ class Threatq:
                 files={"file": ("blob", inf, "application/octet-stream")},
             )
 
-        res = self.post("/api/attachments", data={"name": fname, "type": stype, "malware_locked": locked, "sources": [custom_source]})
+        res = self.post(
+            "/api/attachments",
+            data={
+                "name": fname,
+                "type": stype,
+                "malware_locked": locked,
+                "sources": [custom_source],
+            },
+        )
         r = res.get("data")
         if not r or "id" not in r:
             _logger.debug("id missing from /api/attachments response")
@@ -595,5 +638,12 @@ class Threatq:
             raise exceptions.UploadFailedError(res)
 
         iid = r["id"]
-        self.put("/api/imports/%i" % iid, data={"delete_after_import": delete, "import_source": custom_source, "indicator_global_status": 4})  # noqa: UP031
+        self.put(
+            "/api/imports/%i" % iid,  # noqa: UP031
+            data={
+                "delete_after_import": delete,
+                "import_source": custom_source,
+                "indicator_global_status": 4,
+            },
+        )
         return self.get("/api/imports/%i/commit" % iid)  # noqa: UP031 # noqa: UP031

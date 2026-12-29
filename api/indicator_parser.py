@@ -111,10 +111,15 @@ class IndicatorParser:
                     add_match = True
                     if key == "domain":
                         for already_matched in all_matches:
-                            if already_matched["type"] == "URL" and match.group(0) in already_matched["value"]:
+                            if (
+                                already_matched["type"] == "URL"
+                                and match.group(0) in already_matched["value"]
+                            ):
                                 add_match = False
 
                     if add_match:
-                        all_matches.append({"type": self.regex_type_map.get(key), "value": match.group(0)})
+                        all_matches.append(
+                            {"type": self.regex_type_map.get(key), "value": match.group(0)}
+                        )
 
         return self.remove_duplicates(all_matches)

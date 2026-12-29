@@ -30,7 +30,16 @@ class Utils:
     Utilities class. A bunch of methods to facilitate the connector
     """
 
-    object_data = {"id": None, "api_name": None, "value": None, "type": None, "attributes": [], "tags": [], "status": None, "description": None}
+    object_data = {
+        "id": None,
+        "api_name": None,
+        "value": None,
+        "type": None,
+        "attributes": [],
+        "tags": [],
+        "status": None,
+        "description": None,
+    }
 
     @staticmethod
     def parse_agnostic_input(raw, use_indicator_parser=True):
@@ -100,7 +109,11 @@ class Utils:
             unknown_copy = unknown.copy()
             for ioc in unknown_copy:
                 pair_data = Utils.parse_name_value_pair(ioc)
-                if pair_data and pair_data["api_name"] and (pair_data["value"] or pair_data["title"]):
+                if (
+                    pair_data
+                    and pair_data["api_name"]
+                    and (pair_data["value"] or pair_data["title"])
+                ):
                     output.append(pair_data)
                     unknown.remove(ioc)
 
@@ -212,7 +225,9 @@ class Utils:
         if isinstance(data, list):
             # If the data is a list, do some recursion to parse the child dictionaries
             for i in data:
-                r_output, u_output = Utils.parse_agnostic_json(i, use_indicator_parser=use_indicator_parser)
+                r_output, u_output = Utils.parse_agnostic_json(
+                    i, use_indicator_parser=use_indicator_parser
+                )
                 output.extend(r_output)
                 unknown.extend(u_output)
         elif isinstance(data, dict):
@@ -222,7 +237,9 @@ class Utils:
             # This way, we can handle multiple formats for the input JSON
             obj["id"] = Utils.get_one_of(data, ["id", "object_id", "tq_id"])
             obj["api_name"] = Utils.match_name_to_object(
-                Utils.get_one_of(data, ["object_name", "object_type", "object_code", "collection", "api_name"])
+                Utils.get_one_of(
+                    data, ["object_name", "object_type", "object_code", "collection", "api_name"]
+                )
             ).get("collection")
             obj["value"] = Utils.get_one_of(data, ["value", "title", "name", "object_value"])
             obj["type"] = Utils.get_one_of(data, ["type", "subtype", "type_name"])
@@ -332,9 +349,9 @@ class Utils:
 
         matched = None
         for user in tq_users:
-            if Utils.flatten_string(assignee) == Utils.flatten_string(user["display_name"]) or Utils.flatten_string(
-                assignee
-            ) == Utils.flatten_string(user["email"]):
+            if Utils.flatten_string(assignee) == Utils.flatten_string(
+                user["display_name"]
+            ) or Utils.flatten_string(assignee) == Utils.flatten_string(user["email"]):
                 matched = user
                 break
 

@@ -86,7 +86,9 @@ class File(ThreatQuotientObject):
         except Exception:
             pass
 
-    def parse_and_import(self, source, status="Review", parser="Generic Text", normalize=True, delete=False):
+    def parse_and_import(
+        self, source, status="Review", parser="Generic Text", normalize=True, delete=False
+    ):
         """Parse the file and import the indicators using a parser
 
         :param str source: Source to use for each Indicator
@@ -110,14 +112,24 @@ class File(ThreatQuotientObject):
         if not status_id:
             raise ValueError(f"{status} is not a valid status")
 
-        res = self.tq.post("/api/imports", data={"attachment_id": self.fid, "normalize": normalize, "content_type_id": parser_id})
+        res = self.tq.post(
+            "/api/imports",
+            data={"attachment_id": self.fid, "normalize": normalize, "content_type_id": parser_id},
+        )
 
         r = res.get("data")
         if not r or "id" not in r:
             raise exceptions.UploadFailedError(res)
 
         iid = r["id"]
-        self.tq.put("/api/imports/%i" % iid, data={"delete_after_import": delete, "import_source": source, "indicator_global_status": status_id})  # noqa: UP031
+        self.tq.put(
+            "/api/imports/%i" % iid,  # noqa: UP031
+            data={
+                "delete_after_import": delete,
+                "import_source": source,
+                "indicator_global_status": status_id,
+            },
+        )
         return self.tq.get("/api/imports/%i/commit" % iid)  # noqa: UP031
 
     def upload(self, sources=None):

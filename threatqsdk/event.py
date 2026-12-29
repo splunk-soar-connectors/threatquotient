@@ -167,7 +167,9 @@ class Event(ThreatQuotientObject):
 
         if self.typename == "Spearphish":
             if not self.text or not self.statusname or not self.title:
-                raise ValueError("Must provide spearphish text, default Indicator Status, and Title (Subject).")
+                raise ValueError(
+                    "Must provide spearphish text, default Indicator Status, and Title (Subject)."
+                )
 
             result = self.tq.post("/api/events/import", data)
             if not result or "data" not in result or "id" not in result["data"]:
@@ -178,7 +180,13 @@ class Event(ThreatQuotientObject):
                 "indicator_status_id": self.tq.getstatusidbyname(self.statusname),
                 "globals": {
                     "indicators": {"attributes": []},
-                    "relations": {"adversaries": [], "events": [], "attachments": [], "indicators": [], "signatures": []},
+                    "relations": {
+                        "adversaries": [],
+                        "events": [],
+                        "attachments": [],
+                        "indicators": [],
+                        "signatures": [],
+                    },
                 },
             }
             result = self.tq.put("/api/events/import/%i?with=attachments,events" % eid, data)  # noqa: UP031
