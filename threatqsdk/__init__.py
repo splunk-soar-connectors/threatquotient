@@ -40,7 +40,6 @@ from .event import Event
 # reexport some commonly used types
 from .file import File
 
-
 __all__ = [
     # constants
     "VERSION",

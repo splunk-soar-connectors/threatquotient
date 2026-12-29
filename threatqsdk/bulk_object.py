@@ -22,7 +22,6 @@ from time import sleep
 
 from six import string_types
 
-
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
 
@@ -640,7 +639,7 @@ class ThreatQObject:
         Parse a generic TLP string/int into a valid ThreatQ one
         """
 
-        if tlp and isinstance(tlp, string_types) and tlp in tlp_map.keys():
+        if tlp and isinstance(tlp, string_types) and tlp in tlp_map:
             return tlp_map[tlp]
         elif tlp and isinstance(tlp, int) and tlp in tlp_map.values():
             return tlp

@@ -21,7 +21,6 @@ from logging import getLogger
 
 from . import exceptions
 
-
 _logger = getLogger(__name__)
 
 
