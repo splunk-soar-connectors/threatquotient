@@ -1,7 +1,7 @@
 # ThreatQ
 
 Publisher: ThreatQuotient <br>
-Connector Version: 3.0.1 <br>
+Connector Version: 3.0.2 <br>
 Product Vendor: ThreatQuotient <br>
 Product Name: ThreatQ <br>
 Minimum Product Version: 7.0.0
