@@ -4,7 +4,7 @@ Publisher: ThreatQuotient <br>
 Connector Version: 3.0.1 <br>
 Product Vendor: ThreatQuotient <br>
 Product Name: ThreatQ <br>
-Minimum Product Version: 6.1.1
+Minimum Product Version: 7.0.0
 
 Integrates a variety of ThreatQ services into Splunk SOAR
 

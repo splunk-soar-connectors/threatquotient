@@ -26,10 +26,10 @@
     "product_vendor": "ThreatQuotient",
     "product_name": "ThreatQ",
     "product_version_regex": "4.*",
-    "min_phantom_version": "6.1.1",
+    "min_phantom_version": "7.0.0",
     "logo": "logo_threatq.svg",
     "logo_dark": "logo_threatq_dark.svg",
-    "python_version": "3.9,3.13",
+    "python_version": "3.13",
     "fips_compliant": false,
     "configuration": {
         "tq_server": {
@@ -1971,9 +1971,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }
