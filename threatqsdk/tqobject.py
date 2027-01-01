@@ -1,5 +1,5 @@
 ###########################################################################################################
-# File: tqobject.py
+# This source file is tqobject.py.
 #
 # ThreatQuotient Proprietary and Confidential
 # Copyright (c) 2016-2026 ThreatQuotient, Inc. All rights reserved.
@@ -92,7 +92,6 @@ class ThreatQuotientObject:
                 if attr["name"] == name and attr["value"].lower() != value.lower():
                     attribute_id = attr["id"]
                     self.tq.delete(f"{self._get_api_endpoint()}/attributes/{attribute_id}")
-                    # break
 
         data = {"name": name, "value": value}
         if sources and isinstance(sources, str):
@@ -123,10 +122,6 @@ class ThreatQuotientObject:
             return {}
 
         return results["data"]
-        # tr = {}
-        # for attribute in results['data']:
-        #    tr[attribute['attribute']['name']] = attribute['value']
-        # return tr
 
     def _get_api_suffix(self, obj_type):
         return obj_type._get_base_endpoint_name()

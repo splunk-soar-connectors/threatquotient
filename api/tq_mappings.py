@@ -1,5 +1,5 @@
 ###########################################################################################################
-# File: tq_mappings.py
+# This source file is tq_mappings.py.
 #
 # ThreatQuotient Proprietary and Confidential
 # Copyright (c) 2016-2026 ThreatQuotient, Inc. All rights reserved.

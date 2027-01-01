@@ -1,4 +1,4 @@
-# File: __init__.py
+# This source file is __init__.py.
 #
 # ThreatQuotient Proprietary and Confidential
 # Copyright (c) 2016-2026 ThreatQuotient, Inc.

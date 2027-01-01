@@ -1,4 +1,4 @@
-# File: threatq_connector.py
+# This source file is threatq_connector.py.
 #
 # ThreatQuotient Proprietary and Confidential
 # Copyright (c) 2016-2026 ThreatQuotient, Inc.

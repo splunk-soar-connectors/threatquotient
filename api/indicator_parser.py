@@ -1,5 +1,5 @@
 ###########################################################################################################
-# File: indicator_parser.py
+# This source file is indicator_parser.py.
 #
 # ThreatQuotient Proprietary and Confidential
 # Copyright (c) 2016-2026 ThreatQuotient, Inc. All rights reserved.

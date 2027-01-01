@@ -1,5 +1,5 @@
 ###########################################################################################################
-# File: event.py
+# This source file is event.py.
 #
 # ThreatQuotient Proprietary and Confidential
 # Copyright (c) 2016-2026 ThreatQuotient, Inc. All rights reserved.
@@ -89,7 +89,6 @@ class Event(ThreatQuotientObject):
 
         :param str typename: Human-readable type name
         """
-        # self.typeid = self.tq.geteventtypeidbyname(typename)
         self.typename = typename
 
     @staticmethod

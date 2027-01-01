@@ -1,5 +1,5 @@
 ###########################################################################################################
-# File: bulk_object.py
+# This source file is bulk_object.py.
 #
 # ThreatQuotient Proprietary and Confidential
 # Copyright (c) 2016-2026 ThreatQuotient, Inc. All rights reserved.
